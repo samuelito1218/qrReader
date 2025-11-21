@@ -1,13 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_reader/config/supabase_config.dart';
 import 'package:qr_reader/pages/home_page.dart';
 import 'package:qr_reader/pages/login_page.dart';
 import 'package:qr_reader/pages/mapa_page.dart';
 import 'package:qr_reader/providers/auth_provider.dart';
 import 'package:qr_reader/providers/scan_list_provider.dart';
 import 'package:qr_reader/providers/ui_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() => runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  // Inicializar Supabase
+  await Supabase.initialize(
+    url: SupabaseConfig.supabaseUrl,
+    anonKey: SupabaseConfig.supabaseAnonKey,
+  );
+  
+  runApp(const MyApp());
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -18,14 +30,14 @@ class MyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => UiProvider()),
         ChangeNotifierProvider(create: (_) => ScanListProvider()),
-        ChangeNotifierProvider(create: (_) => AuthProvider()), // NUEVO
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'QR Reader',
-        initialRoute: 'login', // CAMBIAR A LOGIN
+        initialRoute: 'login',
         routes: {
-          'login': (_) => LoginPage(), // NUEVA RUTA
+          'login': (_) => LoginPage(),
           'home': (_) => HomePage(),
           'mapa': (_) => MapaPage(),
         },

@@ -44,6 +44,7 @@ dependencies:
   geolocator: ^14.0.2
   flutter_polyline_points: ^2.1.0 
   http: ^1.2.2
+  supabase_flutter: ^2.0.0 ##nueva
 
 dev_dependencies:
   flutter_test:
